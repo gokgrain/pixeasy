@@ -3,15 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale, Messages } from "@/lib/i18n";
+import { languageDestination, isEnglishOnlyArticle } from "@/lib/language-destination";
 
 const localeLabels: Record<Locale, string> = { en: "English", ko: "한국어", ja: "日本語" };
-
-function equivalentPath(pathname: string, locale: Locale) {
-  const parts = pathname.split("/").filter(Boolean);
-  if (parts[0] === "ko" || parts[0] === "ja") parts.shift();
-  const suffix = parts.length ? `/${parts.join("/")}` : "";
-  return locale === "en" ? suffix || "/" : `/${locale}${suffix}`;
-}
 
 export function LanguageSwitcher({ locale, messages }: { locale: Locale; messages: Messages }) {
   const pathname = usePathname();
@@ -22,17 +16,21 @@ export function LanguageSwitcher({ locale, messages }: { locale: Locale; message
         <span>{localeLabels[locale]}</span>
       </summary>
       <nav className="language-menu" aria-label={messages.nav.language}>
-        {Object.entries(localeLabels).map(([value, label]) => (
+        {isEnglishOnlyArticle(pathname) && <p>This article is available in English only.</p>}
+        {Object.entries(localeLabels).map(([value, label]) => {
+          const destination = languageDestination(pathname, value);
+          return (
           <Link
             key={value}
-            href={equivalentPath(pathname, value as Locale)}
+            href={destination.href}
             hrefLang={value}
             lang={value}
             aria-current={value === locale ? "page" : undefined}
           >
-            {label}
+            {destination.fallback ? (value === "ko" ? "한국어 블로그 목록" : "日本語ブログ一覧") : label}
           </Link>
-        ))}
+          );
+        })}
       </nav>
     </details>
   );
