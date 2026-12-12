@@ -10,7 +10,7 @@ function alternateLinks(path:string){
 }
 
 export function GET() {
-  const localizedUrls = paths.flatMap((path)=>locales.map((locale)=>{
+  const localizedUrls = [...paths, "/unit-converter"].flatMap((path)=>locales.map((locale)=>{
     const href=localePath(locale,path||"/");
     const priority=path===""?"1.0":path.startsWith("/about")||path.startsWith("/privacy")||path.startsWith("/terms")?"0.5":"0.9";
     return `<url><loc>${siteUrl}${href}</loc>${alternateLinks(path)}<changefreq>${path===""?"weekly":"monthly"}</changefreq><priority>${priority}</priority></url>`;

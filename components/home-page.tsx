@@ -6,6 +6,7 @@ import { localePath, type Locale, type Messages } from "@/lib/i18n";
 import { localizedTool, visibleHomeTools } from "@/lib/tool-catalog";
 import { calculatorContent } from "@/content/image-size-calculator";
 import { worldTimeContent } from "@/content/world-time";
+import { unitCopy } from "@/content/unit-converter";
 
 export function HomePage({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
@@ -28,6 +29,9 @@ export function HomePage({ locale, messages }: { locale: Locale; messages: Messa
           </div>
           <div className="tool-cards">
             {visibleHomeTools().map((tool) => {
+              if (tool.id === "unit-converter") return <Link className="tool-card" href={localePath(locale, "/unit-converter")} key={tool.id}>
+                <span className="card-icon" aria-hidden="true">{tool.icon}</span><strong>{unitCopy[locale].title}</strong>
+              </Link>;
               if(tool.id==="image-size-calculator") return <Link className="tool-card" href={localePath(locale,"/image-size-calculator")} key={tool.id}>
                 <span className="card-icon" aria-hidden="true">{tool.icon}</span><strong>{calculatorContent[locale].title}</strong>
               </Link>;
