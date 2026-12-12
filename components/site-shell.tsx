@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LanguageSwitcher } from "./language-switcher";
+import { AnalyticsConsent } from "./analytics-consent";
 import { localePath, type Locale, type Messages } from "@/lib/i18n";
 
 export function Header({ locale, messages }: { locale: Locale; messages: Messages }) {
@@ -36,6 +37,7 @@ export function Header({ locale, messages }: { locale: Locale; messages: Message
 export function Footer({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
     <footer className="site-footer">
+      <AnalyticsConsent locale={locale} />
       <div className="wrap footer-inner">
         <span>© {new Date().getFullYear()} PixEasy. {messages.nav.copyright}</span>
         <nav className="footer-links" aria-label={messages.nav.footer}>

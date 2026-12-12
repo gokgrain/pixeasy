@@ -445,19 +445,27 @@
       "sections": [
         {
           "heading": "",
-          "body": "Last updated: July 27, 2026"
+          "body": "Last updated: December 12, 2026"
         },
         {
-          "heading": "Your images",
-          "body": "Image processing happens locally in your browser. PixEasy does not upload, store, inspect, or receive selected images."
+          "heading": "About PixEasy",
+          "body": "PixEasy provides browser-based image tools and calculators. Selected images are processed on your device and are not sent to or stored on our servers by these tools."
         },
         {
-          "heading": "Technical data",
-          "body": "A hosting provider may process standard request information for security and reliability."
+          "heading": "Technical requests",
+          "body": "Hosting and delivery providers may process request information such as IP addresses and URLs to deliver and protect the site. A World Time Converter share link includes the comparison settings in its URL."
         },
         {
-          "heading": "Advertising",
-          "body": "The current version contains neutral placeholders only."
+          "heading": "Optional Google Analytics",
+          "body": "If you allow analytics, we load Google Analytics to understand page usage. Google receives measurement data such as page paths, page titles, browser or device information and interactions, and may set analytics cookies. Our pageview setup removes queries and fragments from page and referrer URLs. The converter and image tools do not send their input values, histories, image filenames or image contents as analytics events."
+        },
+        {
+          "heading": "Browser storage and choices",
+          "body": "The Unit Converter saves conversion history and preferences locally. World Time Converter saves selected cities and time-display preferences locally. Clear conversion history in the tool or clear site data in your browser to remove saved data. Use Privacy settings in the footer to change or withdraw analytics consent. Your choice is stored in this browser, and declining stops future analytics collection by the site. There are currently no ads."
+        },
+        {
+          "heading": "Contact",
+          "body": "For privacy questions, email support@pixeasytools.com."
         }
       ]
     },
