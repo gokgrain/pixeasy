@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { unitCopy } from "@/content/unit-converter";
 import { AdPlaceholder } from "./ad-placeholder";
 import { FaqAccordion } from "./faq-accordion";
 import { ImageSizeCalculator } from "./image-size-calculator";
@@ -29,7 +30,7 @@ export function ImageSizeCalculatorPage({locale}:{locale:Locale}) {
         <section className="support-section"><h2>{content.ui.how}</h2><ol className="how-to-steps">{content.steps.map((item)=><li key={item}><span>{item}</span></li>)}</ol></section>
         <section className="support-section"><h2>{content.ui.practical}</h2><div className="calculator-info-grid">{content.practical.map((item)=><article key={item.heading}><h3>{item.heading}</h3><p>{item.body}</p></article>)}</div></section>
         <section className="support-section"><h2>{content.ui.faq}</h2><FaqAccordion items={content.faqs}/></section>
-        <section className="support-section"><h2>{content.ui.related}</h2><nav className="related-tool-grid" aria-label={content.ui.related}>{content.related.map((kind)=>{const tool=messages.tools[kind];return <Link key={kind} href={localePath(locale,`/${tool.slug}`)}><strong>{tool.title}</strong><span>{tool.description}</span></Link>})}</nav></section>
+        <section className="support-section"><h2>{content.ui.related}</h2><nav className="related-tool-grid" aria-label={content.ui.related}>{content.related.map((kind)=>{const tool=messages.tools[kind];return <Link key={kind} href={localePath(locale,`/${tool.slug}`)}><strong>{tool.title}</strong><span>{tool.description}</span></Link>})}<Link href={localePath(locale,"/unit-converter")}><strong>{unitCopy[locale].title}</strong></Link></nav></section>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
     </main>

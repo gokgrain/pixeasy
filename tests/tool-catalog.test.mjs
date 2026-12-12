@@ -5,7 +5,7 @@ import { compatibleUploadTools, imageMimeTypes, toolCatalog, visibleHomeTools } 
 const ids = (items) => items.map((item) => item.id);
 
 test("home catalog exposes every released tool in display order", () => {
-  assert.deepEqual(ids(visibleHomeTools()), ["compress","resize","jpg-png","png-jpg","transparent-background","invert","grayscale","pixelate","image-size-calculator","world-time-converter"]);
+  assert.deepEqual(ids(visibleHomeTools()), ["compress","resize","jpg-png","png-jpg","transparent-background","invert","grayscale","pixelate","image-size-calculator","world-time-converter","unit-converter"]);
   assert.equal(toolCatalog.length, 8);
 });
 

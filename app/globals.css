@@ -505,6 +505,27 @@ h1,h2,h3,p { margin-top:0; }
 .blog-card-size-visual>strong small { display:block; margin-top:6px; color:#77797f; font-size:.75rem; }
 .blog-card-size-visual>b { color:#55575c; }
 .world-time-panel { padding:24px; border:1px solid var(--line); border-radius:20px; background:#fff; box-shadow:0 12px 38px rgba(32,27,23,.055); }
+.unit-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block:12px; }
+.unit-converter button,.unit-converter input:not([type="checkbox"]) { min-height:44px; border:1px solid var(--line); border-radius:9px; padding:8px 12px; background:white; color:var(--ink); }
+.unit-converter button:disabled { opacity:.5; }
+.unit-converter button[aria-pressed="true"],.unit-target { background:#fff3e8; }
+.unit-converter button[aria-pressed="true"] { border-color:#c45300; font-weight:750; }
+.unit-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-block:16px; }
+.unit-fields label { display:block; margin-top:8px; }
+.unit-fields input:not([type="checkbox"]),.unit-picker>button { width:100%; }
+.unit-picker { position:relative; }
+.unit-options { position:absolute; z-index:5; inset-inline:0; background:white; padding:8px; border:1px solid var(--line); border-radius:9px; box-shadow:0 8px 20px #0002; }
+.unit-options [role="option"] { padding:10px; cursor:pointer; }
+.unit-options [aria-selected="true"] { background:#fff3e8; outline:1px solid #c45300; }
+.unit-list { padding:0; list-style:none; font-variant-numeric:tabular-nums; }
+.unit-list li { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:6px; border-block-end:1px solid var(--line); overflow-wrap:anywhere; }
+.unit-list strong { margin-inline-start:auto; text-align:end; }
+.unit-history { max-height:28rem; overflow:auto; }
+.unit-history small { display:block; color:var(--muted); }
+@media (max-width:680px) {
+  .unit-fields { grid-template-columns:minmax(0,1fr); }
+  .unit-converter { padding:14px; }
+}
 .world-time-page .tool-intro { max-width:980px; }
 .world-time-page .tool-intro h1 span { display:block; }
 .live-time-banner { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:22px; padding:20px 22px; border:1px solid #ffd6b8; border-radius:17px; background:linear-gradient(135deg,#fff8f2,#fff 68%); }

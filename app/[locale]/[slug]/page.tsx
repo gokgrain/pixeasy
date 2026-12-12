@@ -5,6 +5,7 @@ import { ToolPage } from "@/components/tool-page";
 import { ImageSizeCalculatorPage } from "@/components/image-size-calculator-page";
 import { PixelateImagePage } from "@/components/pixelate-image-page";
 import { WorldTimeConverterPage } from "@/components/world-time-converter-page";
+import { UnitConverterPage, unitMetadata } from "@/components/unit-converter-page";
 import { calculatorMetadata, getMessages, getToolConfig, isLocalizedLocale, localizedLocales, localizedMetadata, pixelateMetadata, toolKindFromSlug, toolKinds, toolMetadata, worldTimeMetadata } from "@/lib/i18n";
 
 const legalSlugs = ["about","privacy","terms"] as const;
@@ -17,6 +18,7 @@ export function generateStaticParams(){
     {locale,slug:"image-size-calculator"},
     {locale,slug:"pixelate-image"},
     {locale,slug:"world-time-converter"},
+    {locale,slug:"unit-converter"},
     ...legalSlugs.map((slug)=>({locale,slug})),
   ]);
 }
@@ -29,6 +31,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
   if(slug==="image-size-calculator") return calculatorMetadata(locale);
   if(slug==="pixelate-image") return pixelateMetadata(locale);
   if(slug==="world-time-converter") return worldTimeMetadata(locale);
+  if(slug==="unit-converter") return unitMetadata(locale);
   if(isLegalSlug(slug)){
     const page=getMessages(locale).legal[slug];
     return localizedMetadata(locale,`/${slug}`,page.seoTitle,page.seoDescription);
@@ -44,6 +47,7 @@ export default async function Page({params}:{params:Promise<{locale:string;slug:
   if(slug==="image-size-calculator") return <ImageSizeCalculatorPage locale={locale}/>;
   if(slug==="pixelate-image") return <PixelateImagePage locale={locale}/>;
   if(slug==="world-time-converter") return <WorldTimeConverterPage locale={locale}/>;
+  if(slug==="unit-converter") return <UnitConverterPage locale={locale}/>;
   if(isLegalSlug(slug)){
     const messages=getMessages(locale);
     const page=messages.legal[slug];
